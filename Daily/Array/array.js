@@ -773,3 +773,18 @@ function maximumSubarrayProduct(arr) {
 }
 
 console.log(maximumSubarrayProduct([2, 3, -2, 4]));
+
+
+// Problem 36: Sum Values at Even Indices
+
+function sumEvenIndexValues(arr) {
+  let sum = 0;
+
+  for (let i = 0; i < arr.length; i += 2) {
+    sum += arr[i];
+  }
+
+  return sum;
+}
+
+console.log(sumEvenIndexValues([5, 10, 15, 20, 25]));
