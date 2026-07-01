@@ -764,3 +764,20 @@ function followsWordPattern(pattern, sentence) {
 }
 
 console.log(followsWordPattern("abba", "dog cat cat dog"));
+
+
+// Problem 36: Remove All Digits from a String
+
+function removeDigits(text) {
+  let result = "";
+
+  for (const character of text) {
+    if (character < "0" || character > "9") {
+      result += character;
+    }
+  }
+
+  return result;
+}
+
+console.log(removeDigits("Room 204, floor 3"));
