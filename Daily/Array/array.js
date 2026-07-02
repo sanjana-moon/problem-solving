@@ -788,3 +788,23 @@ function sumEvenIndexValues(arr) {
 }
 
 console.log(sumEvenIndexValues([5, 10, 15, 20, 25]));
+
+
+// Problem 37: Find the Largest Gap Between Sorted Numbers
+
+function largestSortedGap(arr) {
+  if (arr.length < 2) {
+    return 0;
+  }
+
+  const sorted = arr.slice().sort((first, second) => first - second);
+  let largestGap = 0;
+
+  for (let i = 1; i < sorted.length; i++) {
+    largestGap = Math.max(largestGap, sorted[i] - sorted[i - 1]);
+  }
+
+  return largestGap;
+}
+
+console.log(largestSortedGap([3, 10, 6, 1]));
