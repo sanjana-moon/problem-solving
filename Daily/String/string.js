@@ -781,3 +781,19 @@ function removeDigits(text) {
 }
 
 console.log(removeDigits("Room 204, floor 3"));
+
+
+// Problem 37: Create Initials from a Full Name
+
+function getInitials(fullName) {
+  const words = fullName.trim().split(/\s+/).filter(Boolean);
+  let initials = "";
+
+  for (const word of words) {
+    initials += word[0].toUpperCase();
+  }
+
+  return initials;
+}
+
+console.log(getInitials("Mary Jane Watson"));
