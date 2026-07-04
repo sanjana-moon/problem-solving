@@ -808,3 +808,20 @@ function largestSortedGap(arr) {
 }
 
 console.log(largestSortedGap([3, 10, 6, 1]));
+
+
+// Problem 38: Count Occurrences of a Target Number
+
+function countTargetNumber(arr, target) {
+  let count = 0;
+
+  for (const value of arr) {
+    if (value === target) {
+      count++;
+    }
+  }
+
+  return count;
+}
+
+console.log(countTargetNumber([2, 4, 2, 5, 2], 2));
