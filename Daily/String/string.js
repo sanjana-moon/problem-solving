@@ -797,3 +797,12 @@ function getInitials(fullName) {
 }
 
 console.log(getInitials("Mary Jane Watson"));
+
+
+// Problem 38: Convert snake_case to camelCase
+
+function snakeToCamel(text) {
+  return text.replace(/_([a-z])/g, (match, letter) => letter.toUpperCase());
+}
+
+console.log(snakeToCamel("favorite_programming_language"));
