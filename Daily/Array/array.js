@@ -825,3 +825,29 @@ function countTargetNumber(arr, target) {
 }
 
 console.log(countTargetNumber([2, 4, 2, 5, 2], 2));
+
+
+// Problem 39: Find the Longest Consecutive Number Sequence
+
+function longestConsecutiveSequence(arr) {
+  const values = new Set(arr);
+  let longest = 0;
+
+  for (const value of values) {
+    if (!values.has(value - 1)) {
+      let current = value;
+      let length = 1;
+
+      while (values.has(current + 1)) {
+        current++;
+        length++;
+      }
+
+      longest = Math.max(longest, length);
+    }
+  }
+
+  return longest;
+}
+
+console.log(longestConsecutiveSequence([100, 4, 200, 1, 3, 2]));
