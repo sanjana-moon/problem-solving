@@ -806,3 +806,32 @@ function snakeToCamel(text) {
 }
 
 console.log(snakeToCamel("favorite_programming_language"));
+
+
+// Problem 39: Find the Longest Common Substring
+
+function longestCommonSubstring(first, second) {
+  let previous = Array(second.length + 1).fill(0);
+  let longestLength = 0;
+  let endIndex = 0;
+
+  for (let i = 1; i <= first.length; i++) {
+    const current = Array(second.length + 1).fill(0);
+
+    for (let j = 1; j <= second.length; j++) {
+      if (first[i - 1] === second[j - 1]) {
+        current[j] = previous[j - 1] + 1;
+        if (current[j] > longestLength) {
+          longestLength = current[j];
+          endIndex = i;
+        }
+      }
+    }
+
+    previous = current;
+  }
+
+  return first.slice(endIndex - longestLength, endIndex);
+}
+
+console.log(longestCommonSubstring("ABABC", "BABCA"));
