@@ -851,3 +851,23 @@ function longestConsecutiveSequence(arr) {
 }
 
 console.log(longestConsecutiveSequence([100, 4, 200, 1, 3, 2]));
+
+
+// Problem 40: Find the Median of an Array
+
+function findMedian(arr) {
+  if (arr.length === 0) {
+    return null;
+  }
+
+  const sorted = arr.slice().sort((first, second) => first - second);
+  const middle = Math.floor(sorted.length / 2);
+
+  if (sorted.length % 2 === 1) {
+    return sorted[middle];
+  }
+
+  return (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+console.log(findMedian([7, 1, 3, 5]));
