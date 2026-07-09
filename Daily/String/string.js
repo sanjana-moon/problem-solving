@@ -835,3 +835,24 @@ function longestCommonSubstring(first, second) {
 }
 
 console.log(longestCommonSubstring("ABABC", "BABCA"));
+
+
+// Problem 40: Find the Shortest Word in a Sentence
+
+function findShortestWord(sentence) {
+  const words = sentence.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) {
+    return "";
+  }
+
+  let shortest = words[0];
+  for (const word of words) {
+    if (word.length < shortest.length) {
+      shortest = word;
+    }
+  }
+
+  return shortest;
+}
+
+console.log(findShortestWord("JavaScript makes web apps"));
