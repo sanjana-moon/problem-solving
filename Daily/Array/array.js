@@ -871,3 +871,18 @@ function findMedian(arr) {
 }
 
 console.log(findMedian([7, 1, 3, 5]));
+
+
+// Problem 41: Find the Product of All Numbers
+
+function productOfNumbers(arr) {
+  let product = 1;
+
+  for (const value of arr) {
+    product *= value;
+  }
+
+  return product;
+}
+
+console.log(productOfNumbers([2, 3, 4]));
