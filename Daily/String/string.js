@@ -856,3 +856,23 @@ function findShortestWord(sentence) {
 }
 
 console.log(findShortestWord("JavaScript makes web apps"));
+
+
+// Problem 41: Remove Repeated Words from a Sentence
+
+function removeRepeatedWords(sentence) {
+  const words = sentence.trim().split(/\s+/).filter(Boolean);
+  const seen = new Set();
+  const uniqueWords = [];
+
+  for (const word of words) {
+    if (!seen.has(word)) {
+      seen.add(word);
+      uniqueWords.push(word);
+    }
+  }
+
+  return uniqueWords.join(" ");
+}
+
+console.log(removeRepeatedWords("code well and code often"));
