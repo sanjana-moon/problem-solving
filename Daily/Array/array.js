@@ -886,3 +886,29 @@ function productOfNumbers(arr) {
 }
 
 console.log(productOfNumbers([2, 3, 4]));
+
+
+// Problem 42: Find the Pair Closest to a Target Sum
+
+function closestPairToSum(arr, target) {
+  if (arr.length < 2) {
+    return null;
+  }
+
+  let closestPair = [arr[0], arr[1]];
+  let smallestDifference = Math.abs(arr[0] + arr[1] - target);
+
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = i + 1; j < arr.length; j++) {
+      const difference = Math.abs(arr[i] + arr[j] - target);
+      if (difference < smallestDifference) {
+        smallestDifference = difference;
+        closestPair = [arr[i], arr[j]];
+      }
+    }
+  }
+
+  return closestPair;
+}
+
+console.log(closestPairToSum([1, 3, 4, 7, 10], 15));
