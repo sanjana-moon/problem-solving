@@ -876,3 +876,28 @@ function removeRepeatedWords(sentence) {
 }
 
 console.log(removeRepeatedWords("code well and code often"));
+
+
+// Problem 42: Check Whether a String Is a Valid IPv4 Address
+
+function isValidIPv4(address) {
+  const parts = address.split(".");
+  if (parts.length !== 4) {
+    return false;
+  }
+
+  for (const part of parts) {
+    if (!/^\d+$/.test(part) || (part.length > 1 && part[0] === "0")) {
+      return false;
+    }
+
+    const value = Number(part);
+    if (value > 255) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+console.log(isValidIPv4("192.168.1.1"));
