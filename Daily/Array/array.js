@@ -912,3 +912,23 @@ function closestPairToSum(arr, target) {
 }
 
 console.log(closestPairToSum([1, 3, 4, 7, 10], 15));
+
+
+// Problem 43: Move Even Numbers Before Odd Numbers
+
+function evenNumbersFirst(arr) {
+  const even = [];
+  const odd = [];
+
+  for (const value of arr) {
+    if (value % 2 === 0) {
+      even.push(value);
+    } else {
+      odd.push(value);
+    }
+  }
+
+  return even.concat(odd);
+}
+
+console.log(evenNumbersFirst([3, 2, 4, 1, 6, 5]));
