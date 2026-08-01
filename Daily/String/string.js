@@ -901,3 +901,15 @@ function isValidIPv4(address) {
 }
 
 console.log(isValidIPv4("192.168.1.1"));
+
+
+// Problem 43: Find Words That Start with a Given Letter
+
+function findWordsStartingWith(sentence, letter) {
+  const words = sentence.match(/[a-zA-Z0-9']+/g) || [];
+  const firstLetter = letter.toLowerCase();
+
+  return words.filter((word) => word[0].toLowerCase() === firstLetter);
+}
+
+console.log(findWordsStartingWith("Bright birds build nests", "b"));
