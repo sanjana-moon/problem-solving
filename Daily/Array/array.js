@@ -932,3 +932,31 @@ function evenNumbersFirst(arr) {
 }
 
 console.log(evenNumbersFirst([3, 2, 4, 1, 6, 5]));
+
+
+// Problem 44: Find the Matrix Row with the Largest Sum
+
+function rowWithLargestSum(matrix) {
+  if (matrix.length === 0) {
+    return null;
+  }
+
+  let bestIndex = 0;
+  let bestSum = -Infinity;
+
+  for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+    let sum = 0;
+    for (const value of matrix[rowIndex]) {
+      sum += value;
+    }
+
+    if (sum > bestSum) {
+      bestSum = sum;
+      bestIndex = rowIndex;
+    }
+  }
+
+  return { index: bestIndex, sum: bestSum, row: matrix[bestIndex] };
+}
+
+console.log(rowWithLargestSum([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));
