@@ -1,0 +1,477 @@
+// Problem 01: Move Zeroes to the End
+
+function moveZeroes(arr) {
+  const result = [];
+  let zeroCount = 0;
+
+  for (const value of arr) {
+    if (value === 0) {
+      zeroCount++;
+    } else {
+      result.push(value);
+    }
+  }
+
+  while (zeroCount > 0) {
+    result.push(0);
+    zeroCount--;
+  }
+
+  return result;
+}
+
+console.log(moveZeroes([0, 1, 0, 3, 12]));
+
+
+// Problem 02: Rotate an Array to the Left
+
+function rotateLeft(arr, steps) {
+  if (arr.length === 0) {
+    return [];
+  }
+
+  const shift = ((steps % arr.length) + arr.length) % arr.length;
+  return arr.slice(shift).concat(arr.slice(0, shift));
+}
+
+console.log(rotateLeft([1, 2, 3, 4, 5], 2));
+
+
+// Problem 03: Find the Missing Number from 1 to n
+
+function findMissingNumber(arr, n) {
+  let expectedSum = (n * (n + 1)) / 2;
+
+  for (const value of arr) {
+    expectedSum -= value;
+  }
+
+  return expectedSum;
+}
+
+console.log(findMissingNumber([1, 2, 4, 5], 5));
+
+
+// Problem 04: Find a Number with Binary Search
+
+function binarySearch(arr, target) {
+  let left = 0;
+  let right = arr.length - 1;
+
+  while (left <= right) {
+    const middle = Math.floor((left + right) / 2);
+
+    if (arr[middle] === target) {
+      return middle;
+    }
+    if (arr[middle] < target) {
+      left = middle + 1;
+    } else {
+      right = middle - 1;
+    }
+  }
+
+  return -1;
+}
+
+console.log(binarySearch([2, 4, 6, 8, 10], 8));
+
+
+// Problem 05: Merge Two Sorted Arrays
+
+function mergeSortedArrays(first, second) {
+  const merged = [];
+  let i = 0;
+  let j = 0;
+
+  while (i < first.length && j < second.length) {
+    if (first[i] <= second[j]) {
+      merged.push(first[i]);
+      i++;
+    } else {
+      merged.push(second[j]);
+      j++;
+    }
+  }
+
+  while (i < first.length) {
+    merged.push(first[i]);
+    i++;
+  }
+  while (j < second.length) {
+    merged.push(second[j]);
+    j++;
+  }
+
+  return merged;
+}
+
+console.log(mergeSortedArrays([1, 4, 7], [2, 3, 8]));
+
+
+// Problem 06: Find Indices of Two Numbers with a Given Sum
+
+function twoSumIndices(arr, target) {
+  const seen = new Map();
+
+  for (let i = 0; i < arr.length; i++) {
+    const needed = target - arr[i];
+    if (seen.has(needed)) {
+      return [seen.get(needed), i];
+    }
+    seen.set(arr[i], i);
+  }
+
+  return null;
+}
+
+console.log(twoSumIndices([2, 7, 11, 15], 9));
+
+
+// Problem 07: Find the Product of All Other Elements
+
+function productExceptSelf(arr) {
+  const result = [];
+  let prefixProduct = 1;
+
+  for (let i = 0; i < arr.length; i++) {
+    result[i] = prefixProduct;
+    prefixProduct *= arr[i];
+  }
+
+  let suffixProduct = 1;
+  for (let i = arr.length - 1; i >= 0; i--) {
+    result[i] *= suffixProduct;
+    suffixProduct *= arr[i];
+  }
+
+  return result;
+}
+
+console.log(productExceptSelf([1, 2, 3, 4]));
+
+
+// Problem 08: Find All Duplicate Values
+
+function findDuplicates(arr) {
+  const seen = new Set();
+  const duplicates = new Set();
+
+  for (const value of arr) {
+    if (seen.has(value)) {
+      duplicates.add(value);
+    } else {
+      seen.add(value);
+    }
+  }
+
+  return Array.from(duplicates);
+}
+
+console.log(findDuplicates([1, 2, 3, 2, 4, 1, 1]));
+
+
+// Problem 09: Check Whether an Array Is Sorted
+
+function isSorted(arr) {
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] < arr[i - 1]) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+console.log(isSorted([1, 2, 2, 4, 7]));
+
+
+// Problem 10: Create a Prefix Sum Array
+
+function createPrefixSums(arr) {
+  const prefixSums = [];
+  let runningTotal = 0;
+
+  for (const value of arr) {
+    runningTotal += value;
+    prefixSums.push(runningTotal);
+  }
+
+  return prefixSums;
+}
+
+console.log(createPrefixSums([2, 4, 1, 3]));
+
+
+// Problem 11: Find the Maximum Subarray Sum
+
+function maximumSubarraySum(arr) {
+  if (arr.length === 0) {
+    return null;
+  }
+
+  let currentSum = arr[0];
+  let maximumSum = arr[0];
+
+  for (let i = 1; i < arr.length; i++) {
+    currentSum = Math.max(arr[i], currentSum + arr[i]);
+    maximumSum = Math.max(maximumSum, currentSum);
+  }
+
+  return maximumSum;
+}
+
+console.log(maximumSubarraySum([-2, 1, -3, 4, -1, 2, 1, -5, 4]));
+
+
+// Problem 12: Rotate a Square Matrix 90 Degrees Clockwise
+
+function rotateMatrix(matrix) {
+  const size = matrix.length;
+
+  if (matrix.some((row) => row.length !== size)) {
+    throw new Error("The matrix must be square");
+  }
+
+  const rotated = Array.from({ length: size }, () => Array(size));
+
+  for (let row = 0; row < size; row++) {
+    for (let column = 0; column < size; column++) {
+      rotated[column][size - 1 - row] = matrix[row][column];
+    }
+  }
+
+  return rotated;
+}
+
+console.log(rotateMatrix([[1, 2], [3, 4]]));
+
+
+// Problem 13: Remove Duplicates from a Sorted Array
+
+function removeSortedDuplicates(arr) {
+  if (arr.length === 0) {
+    return [];
+  }
+
+  const unique = [arr[0]];
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] !== arr[i - 1]) {
+      unique.push(arr[i]);
+    }
+  }
+
+  return unique;
+}
+
+console.log(removeSortedDuplicates([1, 1, 2, 2, 3, 4, 4]));
+
+
+// Problem 14: Find the Sum of Both Diagonals in a Square Matrix
+
+function diagonalSum(matrix) {
+  const size = matrix.length;
+
+  if (matrix.some((row) => row.length !== size)) {
+    throw new Error("The matrix must be square");
+  }
+
+  let sum = 0;
+  for (let i = 0; i < size; i++) {
+    sum += matrix[i][i];
+    if (i !== size - 1 - i) {
+      sum += matrix[i][size - 1 - i];
+    }
+  }
+
+  return sum;
+}
+
+console.log(diagonalSum([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));
+
+
+// Problem 15: Move Negative Numbers Before Non-Negative Numbers
+
+function moveNegativesFirst(arr) {
+  const negative = [];
+  const nonNegative = [];
+
+  for (const value of arr) {
+    if (value < 0) {
+      negative.push(value);
+    } else {
+      nonNegative.push(value);
+    }
+  }
+
+  return negative.concat(nonNegative);
+}
+
+console.log(moveNegativesFirst([3, -1, 0, -7, 5, -2]));
+
+
+// Problem 16: Find Common Values Including Repeated Occurrences
+
+function intersectionWithDuplicates(first, second) {
+  const counts = new Map();
+  const result = [];
+
+  for (const value of first) {
+    counts.set(value, (counts.get(value) || 0) + 1);
+  }
+
+  for (const value of second) {
+    const count = counts.get(value) || 0;
+    if (count > 0) {
+      result.push(value);
+      counts.set(value, count - 1);
+    }
+  }
+
+  return result;
+}
+
+console.log(intersectionWithDuplicates([1, 2, 2, 3], [2, 2, 2, 4]));
+
+
+// Problem 17: Split an Array into Chunks
+
+function splitIntoChunks(arr, chunkSize) {
+  if (!Number.isInteger(chunkSize) || chunkSize <= 0) {
+    throw new Error("Chunk size must be a positive integer");
+  }
+
+  const chunks = [];
+  for (let i = 0; i < arr.length; i += chunkSize) {
+    chunks.push(arr.slice(i, i + chunkSize));
+  }
+
+  return chunks;
+}
+
+console.log(splitIntoChunks([1, 2, 3, 4, 5], 2));
+
+
+// Problem 18: Find the Kth Largest Number
+
+function findKthLargest(arr, k) {
+  if (!Number.isInteger(k) || k < 1 || k > arr.length) {
+    return null;
+  }
+
+  const sorted = arr.slice().sort((first, second) => second - first);
+  return sorted[k - 1];
+}
+
+console.log(findKthLargest([3, 2, 1, 5, 6, 4], 2));
+
+
+// Problem 19: Find an Element That Appears More Than Half the Time
+
+function findMajorityElement(arr) {
+  let candidate = null;
+  let votes = 0;
+
+  for (const value of arr) {
+    if (votes === 0) {
+      candidate = value;
+    }
+    votes += value === candidate ? 1 : -1;
+  }
+
+  let count = 0;
+  for (const value of arr) {
+    if (value === candidate) {
+      count++;
+    }
+  }
+
+  return count > arr.length / 2 ? candidate : null;
+}
+
+console.log(findMajorityElement([2, 2, 1, 2, 3, 2, 2]));
+
+
+// Problem 20: Count Contiguous Subarrays with a Target Sum
+
+function countSubarraysWithSum(arr, target) {
+  const prefixCounts = new Map([[0, 1]]);
+  let prefixSum = 0;
+  let count = 0;
+
+  for (const value of arr) {
+    prefixSum += value;
+    count += prefixCounts.get(prefixSum - target) || 0;
+    prefixCounts.set(prefixSum, (prefixCounts.get(prefixSum) || 0) + 1);
+  }
+
+  return count;
+}
+
+console.log(countSubarraysWithSum([1, 1, 1], 2));
+
+
+// Problem 21: Read a Matrix in Spiral Order
+
+function spiralOrder(matrix) {
+  if (matrix.length === 0 || matrix[0].length === 0) {
+    return [];
+  }
+
+  const result = [];
+  let top = 0;
+  let bottom = matrix.length - 1;
+  let left = 0;
+  let right = matrix[0].length - 1;
+
+  while (top <= bottom && left <= right) {
+    for (let column = left; column <= right; column++) {
+      result.push(matrix[top][column]);
+    }
+    top++;
+
+    for (let row = top; row <= bottom; row++) {
+      result.push(matrix[row][right]);
+    }
+    right--;
+
+    if (top <= bottom) {
+      for (let column = right; column >= left; column--) {
+        result.push(matrix[bottom][column]);
+      }
+      bottom--;
+    }
+
+    if (left <= right) {
+      for (let row = bottom; row >= top; row--) {
+        result.push(matrix[row][left]);
+      }
+      left++;
+    }
+  }
+
+  return result;
+}
+
+console.log(spiralOrder([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));
+
+
+// Problem 22: Maximize the Difference by Buying Before Selling
+
+function maximumSingleTradeProfit(prices) {
+  if (prices.length < 2) {
+    return null;
+  }
+
+  let lowestPrice = prices[0];
+  let maximumProfit = prices[1] - prices[0];
+
+  for (let i = 1; i < prices.length; i++) {
+    maximumProfit = Math.max(maximumProfit, prices[i] - lowestPrice);
+    lowestPrice = Math.min(lowestPrice, prices[i]);
+  }
+
+  return maximumProfit;
+}
+
+console.log(maximumSingleTradeProfit([7, 1, 5, 3, 6, 4]));
