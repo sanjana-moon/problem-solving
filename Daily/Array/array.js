@@ -475,3 +475,32 @@ function maximumSingleTradeProfit(prices) {
 }
 
 console.log(maximumSingleTradeProfit([7, 1, 5, 3, 6, 4]));
+
+
+// Problem 23: Sort an Array Containing Only 0, 1, and 2
+
+function sortZeroOneTwo(arr) {
+  const sorted = arr.slice();
+  let low = 0;
+  let middle = 0;
+  let high = sorted.length - 1;
+
+  while (middle <= high) {
+    if (sorted[middle] === 0) {
+      [sorted[low], sorted[middle]] = [sorted[middle], sorted[low]];
+      low++;
+      middle++;
+    } else if (sorted[middle] === 1) {
+      middle++;
+    } else if (sorted[middle] === 2) {
+      [sorted[middle], sorted[high]] = [sorted[high], sorted[middle]];
+      high--;
+    } else {
+      throw new Error("Array values must be 0, 1, or 2");
+    }
+  }
+
+  return sorted;
+}
+
+console.log(sortZeroOneTwo([2, 0, 1, 2, 1, 0]));
