@@ -504,3 +504,22 @@ function sortZeroOneTwo(arr) {
 }
 
 console.log(sortZeroOneTwo([2, 0, 1, 2, 1, 0]));
+
+
+// Problem 24: Count Pairs with a Given Sum
+
+function countPairsWithSum(arr, target) {
+  let count = 0;
+
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = i + 1; j < arr.length; j++) {
+      if (arr[i] + arr[j] === target) {
+        count++;
+      }
+    }
+  }
+
+  return count;
+}
+
+console.log(countPairsWithSum([1, 5, 7, -1, 5], 6));
