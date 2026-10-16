@@ -523,3 +523,26 @@ function countPairsWithSum(arr, target) {
 }
 
 console.log(countPairsWithSum([1, 5, 7, -1, 5], 6));
+
+
+// Problem 25: Find an Equilibrium Index
+
+function findEquilibriumIndex(arr) {
+  let rightSum = 0;
+  for (const value of arr) {
+    rightSum += value;
+  }
+
+  let leftSum = 0;
+  for (let i = 0; i < arr.length; i++) {
+    rightSum -= arr[i];
+    if (leftSum === rightSum) {
+      return i;
+    }
+    leftSum += arr[i];
+  }
+
+  return -1;
+}
+
+console.log(findEquilibriumIndex([1, 3, 5, 2, 2]));
