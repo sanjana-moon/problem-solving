@@ -546,3 +546,28 @@ function findEquilibriumIndex(arr) {
 }
 
 console.log(findEquilibriumIndex([1, 3, 5, 2, 2]));
+
+
+// Problem 26: Transpose a Matrix
+
+function transposeMatrix(matrix) {
+  if (matrix.length === 0) {
+    return [];
+  }
+
+  const columnCount = matrix[0].length;
+  if (matrix.some((row) => row.length !== columnCount)) {
+    throw new Error("All matrix rows must have the same length");
+  }
+
+  const transposed = Array.from({ length: columnCount }, () => []);
+  for (let row = 0; row < matrix.length; row++) {
+    for (let column = 0; column < columnCount; column++) {
+      transposed[column].push(matrix[row][column]);
+    }
+  }
+
+  return transposed;
+}
+
+console.log(transposeMatrix([[1, 2, 3], [4, 5, 6]]));
