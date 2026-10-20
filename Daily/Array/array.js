@@ -571,3 +571,20 @@ function transposeMatrix(matrix) {
 }
 
 console.log(transposeMatrix([[1, 2, 3], [4, 5, 6]]));
+
+
+// Problem 27: Remove All Occurrences of a Value
+
+function removeArrayValue(arr, target) {
+  const result = [];
+
+  for (const value of arr) {
+    if (value !== target) {
+      result.push(value);
+    }
+  }
+
+  return result;
+}
+
+console.log(removeArrayValue([2, 3, 2, 4, 2], 2));
