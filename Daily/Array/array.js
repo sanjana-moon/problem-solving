@@ -588,3 +588,20 @@ function removeArrayValue(arr, target) {
 }
 
 console.log(removeArrayValue([2, 3, 2, 4, 2], 2));
+
+
+// Problem 28: Sort Numbers by Frequency
+
+function sortByFrequency(arr) {
+  const frequency = new Map();
+  for (const value of arr) {
+    frequency.set(value, (frequency.get(value) || 0) + 1);
+  }
+
+  return arr.slice().sort((first, second) => {
+    const frequencyDifference = frequency.get(second) - frequency.get(first);
+    return frequencyDifference !== 0 ? frequencyDifference : first - second;
+  });
+}
+
+console.log(sortByFrequency([4, 5, 6, 5, 4, 3]));
