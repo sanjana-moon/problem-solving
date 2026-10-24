@@ -605,3 +605,23 @@ function sortByFrequency(arr) {
 }
 
 console.log(sortByFrequency([4, 5, 6, 5, 4, 3]));
+
+
+// Problem 29: Find Elements Greater Than Everything to Their Right
+
+function findArrayLeaders(arr) {
+  const leaders = [];
+  let greatestOnRight = -Infinity;
+
+  for (let i = arr.length - 1; i >= 0; i--) {
+    if (arr[i] > greatestOnRight) {
+      leaders.push(arr[i]);
+      greatestOnRight = arr[i];
+    }
+  }
+
+  leaders.reverse();
+  return leaders;
+}
+
+console.log(findArrayLeaders([16, 17, 4, 3, 5, 2]));
