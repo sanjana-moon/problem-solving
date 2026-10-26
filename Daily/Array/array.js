@@ -625,3 +625,23 @@ function findArrayLeaders(arr) {
 }
 
 console.log(findArrayLeaders([16, 17, 4, 3, 5, 2]));
+
+
+// Problem 30: Add One to a Number Stored as Digits
+
+function addOneToDigits(digits) {
+  const result = digits.slice();
+
+  for (let i = result.length - 1; i >= 0; i--) {
+    if (result[i] < 9) {
+      result[i]++;
+      return result;
+    }
+    result[i] = 0;
+  }
+
+  result.unshift(1);
+  return result;
+}
+
+console.log(addOneToDigits([1, 2, 9]));
