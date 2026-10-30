@@ -670,3 +670,19 @@ function longestIncreasingSubsequenceLength(arr) {
 }
 
 console.log(longestIncreasingSubsequenceLength([10, 9, 2, 5, 3, 7, 101, 18]));
+
+
+// Problem 32: Find the Smallest Missing Positive Number
+
+function smallestMissingPositive(arr) {
+  const values = new Set(arr);
+  let smallest = 1;
+
+  while (values.has(smallest)) {
+    smallest++;
+  }
+
+  return smallest;
+}
+
+console.log(smallestMissingPositive([3, 4, -1, 1]));
