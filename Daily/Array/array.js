@@ -686,3 +686,37 @@ function smallestMissingPositive(arr) {
 }
 
 console.log(smallestMissingPositive([3, 4, -1, 1]));
+
+
+// Problem 33: Set Matrix Rows and Columns to Zero
+
+function setMatrixZeroes(matrix) {
+  if (matrix.length === 0) {
+    return [];
+  }
+
+  const columnCount = matrix[0].length;
+  if (matrix.some((row) => row.length !== columnCount)) {
+    throw new Error("All matrix rows must have the same length");
+  }
+
+  const rowsWithZero = new Set();
+  const columnsWithZero = new Set();
+
+  for (let row = 0; row < matrix.length; row++) {
+    for (let column = 0; column < columnCount; column++) {
+      if (matrix[row][column] === 0) {
+        rowsWithZero.add(row);
+        columnsWithZero.add(column);
+      }
+    }
+  }
+
+  return matrix.map((row, rowIndex) =>
+    row.map((value, columnIndex) =>
+      rowsWithZero.has(rowIndex) || columnsWithZero.has(columnIndex) ? 0 : value
+    )
+  );
+}
+
+console.log(setMatrixZeroes([[1, 1, 1], [1, 0, 1], [1, 1, 1]]));
