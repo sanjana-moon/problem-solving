@@ -720,3 +720,28 @@ function setMatrixZeroes(matrix) {
 }
 
 console.log(setMatrixZeroes([[1, 1, 1], [1, 0, 1], [1, 1, 1]]));
+
+
+// Problem 34: Find a Peak Element
+
+function findPeakIndex(arr) {
+  if (arr.length === 0) {
+    return -1;
+  }
+
+  let left = 0;
+  let right = arr.length - 1;
+
+  while (left < right) {
+    const middle = Math.floor((left + right) / 2);
+    if (arr[middle] < arr[middle + 1]) {
+      left = middle + 1;
+    } else {
+      right = middle;
+    }
+  }
+
+  return left;
+}
+
+console.log(findPeakIndex([1, 2, 3, 1]));
