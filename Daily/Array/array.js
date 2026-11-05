@@ -745,3 +745,31 @@ function findPeakIndex(arr) {
 }
 
 console.log(findPeakIndex([1, 2, 3, 1]));
+
+
+// Problem 35: Find the Maximum Product of a Contiguous Subarray
+
+function maximumSubarrayProduct(arr) {
+  if (arr.length === 0) {
+    return null;
+  }
+
+  let maximumEndingHere = arr[0];
+  let minimumEndingHere = arr[0];
+  let maximumProduct = arr[0];
+
+  for (let i = 1; i < arr.length; i++) {
+    const value = arr[i];
+    if (value < 0) {
+      [maximumEndingHere, minimumEndingHere] = [minimumEndingHere, maximumEndingHere];
+    }
+
+    maximumEndingHere = Math.max(value, maximumEndingHere * value);
+    minimumEndingHere = Math.min(value, minimumEndingHere * value);
+    maximumProduct = Math.max(maximumProduct, maximumEndingHere);
+  }
+
+  return maximumProduct;
+}
+
+console.log(maximumSubarrayProduct([2, 3, -2, 4]));
