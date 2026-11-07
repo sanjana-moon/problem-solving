@@ -9,3 +9,29 @@ for (let i = str.length - 1; i >= 0; i--){
     reversed += str[i];
 }
 console.log("The reverse of the string is: ", reversed);
+
+
+
+// Problem 02: Check Whether a String Is a Palindrome
+
+function checkPalindrome(str) {
+  let left = 0;
+  let right = str.length - 1;
+
+  while (left < right) {
+    if (str[left] !== str[right]) {
+      console.log(`"${str}" is not palindrome`);
+      return false;
+    }
+    left++;
+    right--;
+  }
+
+  console.log(`"${str}" is palindrome`);
+  return true;
+}
+
+checkPalindrome("hello");
+checkPalindrome("madam");
+checkPalindrome("racecar");
+
