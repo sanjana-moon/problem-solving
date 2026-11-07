@@ -270,3 +270,23 @@ for (let i = 0; i < n; i++) {
 }
 
 console.log(rotated);
+
+
+// Problem 19: Find a Pair With a Given Sum
+
+function findPairWithSum(arr, targetSum) {
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = i + 1; j < arr.length; j++) {
+      if (arr[i] + arr[j] === targetSum) {
+        console.log(`Pair found: (${arr[i]}, ${arr[j]})`);
+        return [arr[i], arr[j]];
+      }
+    }
+  }
+
+  console.log("No pair found");
+  return null;
+}
+
+const target = 14;
+findPairWithSum(numbers, target);
