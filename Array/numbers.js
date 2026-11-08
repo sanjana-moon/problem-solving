@@ -250,5 +250,23 @@ for (let i = 0; i < array1.length; i++) {
         common.push(array1[i]);
     }
 }
-
 console.log(common);
+
+
+
+// Problem 17: Rotate an Array to the Right
+
+const array = [1, 2, 3, 4, 5]
+
+const k = 2;
+const rotated = [];
+
+const n = array.length;
+const steps = k % n;
+
+for (let i = 0; i < n; i++) {
+    const newIndex = (i + steps) % n;
+    rotated[newIndex] = array[i];
+}
+
+console.log(rotated);
