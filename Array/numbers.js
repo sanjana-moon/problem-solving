@@ -121,15 +121,15 @@ console.log(uniqueNumbers);
 const targetNum = 23;
 let found = false;
 
-for(let i = 0; i<numbers.length; i++){
-    if(numbers[i] === targetNum){
+for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] === targetNum) {
         found = true;
         break;
     }
 }
-if(found){
+if (found) {
     console.log(`The number ${targetNum} is found in the array at index ${numbers.indexOf(targetNum)}`)
-} else{
+} else {
     console.log(`The number ${targetNum} is not found in the array`)
 }
 
@@ -217,3 +217,25 @@ function countFrequency(arr) {
 }
 
 console.log(countFrequency(numbers));
+
+
+
+// Problem 14: Merge Two Arrays
+
+function mergeArrays(arr1, arr2) {
+    const merged = [];
+
+    for (let i = 0; i < arr1.length; i++) {
+        merged.push(arr1[i]);
+    }
+
+    for (let i = 0; i < arr2.length; i++) {
+        merged.push(arr2[i]);
+    }
+
+    return merged;
+}
+
+const array1 = [1, 2, 3, 4, 5];
+const array2 = [6, 7, 8, 9, 10];
+console.log(mergeArrays(array1, array2));
