@@ -194,3 +194,26 @@ function reverseArray(arr) {
     return reversed;
 }
 console.log(reverseArray(numbers));
+
+
+
+
+// Problem 13: Find the Frequency of Each Number
+
+function countFrequency(arr) {
+    const frequency = {};
+
+    for (let i = 0; i < arr.length; i++) {
+        let num = arr[i];
+
+        if (frequency[num]) {
+            frequency[num]++;
+        } else {
+            frequency[num] = 1;
+        }
+    }
+
+    return frequency;
+}
+
+console.log(countFrequency(numbers));
