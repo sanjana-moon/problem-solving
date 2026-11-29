@@ -115,6 +115,7 @@ console.log(uniqueNumbers);
 
 
 
+
 // Problem 09: Find a Specific Number in an Array
 
 const targetNum = 23;
@@ -131,6 +132,7 @@ if(found){
 } else{
     console.log(`The number ${targetNum} is not found in the array`)
 }
+
 
 
 
