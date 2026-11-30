@@ -100,6 +100,40 @@ console.log("Total even numbers are: ", evenCount)
 console.log("Total odd numbers are: ", oddCount)
 
 
+
+// Problem 08: Remove Duplicate Numbers
+
+const uniqueNumbers = [];
+
+for (let i = 0; i < numbers.length; i++) {
+    if (!uniqueNumbers.includes(numbers[i])) {
+        uniqueNumbers.push(numbers[i]);
+    }
+}
+
+console.log(uniqueNumbers);
+
+
+
+// Problem 09: Find a Specific Number in an Array
+
+const targetNum = 23;
+let found = false;
+
+for(let i = 0; i<numbers.length; i++){
+    if(numbers[i] === targetNum){
+        found = true;
+        break;
+    }
+}
+if(found){
+    console.log(`The number ${targetNum} is found in the array at index ${numbers.indexOf(targetNum)}`)
+} else{
+    console.log(`The number ${targetNum} is not found in the array`)
+}
+
+
+
 // Problem 08: Find the Second-Largest Number
 
 function findSecondLargest(arr) {
@@ -122,33 +156,23 @@ console.log(findSecondLargest(numbers));
 
 
 
-// Problem 09: Remove Duplicate Numbers
 
-const uniqueNumbers = [];
+// Problem 11: Find the Second-Smallest Number
 
-for (let i = 0; i < numbers.length; i++) {
-    if (!uniqueNumbers.includes(numbers[i])) {
-        uniqueNumbers.push(numbers[i]);
+function findSecondSmallest(arr) {
+    let smallest = Infinity;
+    let secondSmallest = Infinity;
+
+    for (let i = 0; i < arr.length; i++) {
+        let current = arr[i];
+
+        if (current < smallest) {
+            secondSmallest = smallest;
+            smallest = current;
+        } else if (current < secondSmallest && current !== smallest) {
+            secondSmallest = current;
+        }
     }
+    return secondSmallest === Infinity ? null : secondSmallest;
 }
-
-console.log(uniqueNumbers);
-
-
-
-// Problem 10: Find a Specific Number in an Array
-
-const targetNum = 23;
-let found = false;
-
-for(let i = 0; i<numbers.length; i++){
-    if(numbers[i] === targetNum){
-        found = true;
-        break;
-    }
-}
-if(found){
-    console.log(`The number ${targetNum} is found in the array at index ${numbers.indexOf(targetNum)}`)
-} else{
-    console.log(`The number ${targetNum} is not found in the array`)
-}
+console.log(findSecondSmallest(numbers));
