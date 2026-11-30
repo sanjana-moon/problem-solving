@@ -90,7 +90,7 @@ let evenCount = 0;
 let oddCount = 0;
 
 for (const number of numbers) {
-    if(number % 2 === 0) {
+    if (number % 2 === 0) {
         evenCount++;
     } else {
         oddCount++;
@@ -102,21 +102,21 @@ console.log("Total odd numbers are: ", oddCount)
 
 // Problem 08: Find the Second-Largest Number
 
- function findSecondLargest(arr) {
-  let largest = -Infinity;
-  let secondLargest = -Infinity;
+function findSecondLargest(arr) {
+    let largest = -Infinity;
+    let secondLargest = -Infinity;
 
-  for (let i = 0; i < arr.length; i++) {
-    let current = arr[i];
+    for (let i = 0; i < arr.length; i++) {
+        let current = arr[i];
 
-    if (current > largest) {
-      secondLargest = largest;
-      largest = current;
-    } else if (current > secondLargest && current !== largest) {
-      secondLargest = current;
+        if (current > largest) {
+            secondLargest = largest;
+            largest = current;
+        } else if (current > secondLargest && current !== largest) {
+            secondLargest = current;
+        }
     }
-  }
-  return secondLargest === -Infinity ? null : secondLargest;
+    return secondLargest === -Infinity ? null : secondLargest;
 }
 console.log(findSecondLargest(numbers));
 
@@ -127,9 +127,28 @@ console.log(findSecondLargest(numbers));
 const uniqueNumbers = [];
 
 for (let i = 0; i < numbers.length; i++) {
-  if (!uniqueNumbers.includes(numbers[i])) {
-    uniqueNumbers.push(numbers[i]);
-  }
+    if (!uniqueNumbers.includes(numbers[i])) {
+        uniqueNumbers.push(numbers[i]);
+    }
 }
 
 console.log(uniqueNumbers);
+
+
+
+// Problem 10: Find a Specific Number in an Array
+
+const targetNum = 23;
+let found = false;
+
+for(let i = 0; i<numbers.length; i++){
+    if(numbers[i] === targetNum){
+        found = true;
+        break;
+    }
+}
+if(found){
+    console.log(`The number ${targetNum} is found in the array at index ${numbers.indexOf(targetNum)}`)
+} else{
+    console.log(`The number ${targetNum} is not found in the array`)
+}
