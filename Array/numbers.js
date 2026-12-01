@@ -1,4 +1,4 @@
-const numbers = [12, 45, 7, 89, 23, 56];
+const numbers = [12, 45, 7, 89, 23, 56, 12, 45, 7, 89, 23, 56];
 
 
 // Problem 01: Find the Maximum Number
@@ -119,3 +119,17 @@ console.log("Total odd numbers are: ", oddCount)
   return secondLargest === -Infinity ? null : secondLargest;
 }
 console.log(findSecondLargest(numbers));
+
+
+
+// Problem 09: Remove Duplicate Numbers
+
+const uniqueNumbers = [];
+
+for (let i = 0; i < numbers.length; i++) {
+  if (!uniqueNumbers.includes(numbers[i])) {
+    uniqueNumbers.push(numbers[i]);
+  }
+}
+
+console.log(uniqueNumbers);
