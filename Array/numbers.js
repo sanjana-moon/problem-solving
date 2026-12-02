@@ -5,8 +5,8 @@ const numbers = [12, 45, 7, 89, 23, 56];
 
 let max = numbers[0];
 
-for(let i = 0; i<numbers.length; i++){
-    if(numbers[i]>max){
+for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] > max) {
         max = numbers[i];
     }
 }
@@ -17,8 +17,8 @@ console.log("The maximum number is : ", max)
 
 let min = numbers[0];
 
-for(let i = 0; i<numbers.length; i++){
-    if(numbers[i]<min){
+for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] < min) {
         min = numbers[i];
     }
 }
@@ -27,9 +27,9 @@ console.log("The minimum number is : ", min)
 
 // Problem 03: Sort Numbers in Ascending Order
 
-for (let i = 0; i<numbers.length; i++){
-    for (let j = i+1; j<numbers.length; j++){
-        if (numbers[i]>numbers[j]){
+for (let i = 0; i < numbers.length; i++) {
+    for (let j = i + 1; j < numbers.length; j++) {
+        if (numbers[i] > numbers[j]) {
             let temp = numbers[i];
             numbers[i] = numbers[j];
             numbers[j] = temp;
@@ -41,9 +41,9 @@ console.log("The sorted array in ascending order is : ", numbers)
 
 // Problem 04: Sort Numbers in Descending Order
 
-for (let i = 0; i<numbers.length; i++){
-    for (let j = i+1; j<numbers.length; j++){
-        if (numbers[i]<numbers[j]){
+for (let i = 0; i < numbers.length; i++) {
+    for (let j = i + 1; j < numbers.length; j++) {
+        if (numbers[i] < numbers[j]) {
             let temp = numbers[i];
             numbers[i] = numbers[j];
             numbers[j] = temp;
@@ -55,12 +55,28 @@ console.log("The sorted array in descending order is : ", numbers)
 
 // Problem 05: Find the Sum of All Numbers
 
-function sumOfNumbers(numbers){
+function sumOfNumbers(numbers) {
     let sum = 0;
-    for (const number of numbers){
+    for (const number of numbers) {
         sum += number;
     }
     return sum;
 }
 
 console.log(" The sum of all numbers in the array is: ", sumOfNumbers(numbers))
+
+// Problem 06: Calculate the Average
+
+function avgOfNumbers(numbers) {
+    if (numbers.length === 0) {
+        return 0;
+    }
+    let sum = 0;
+    for (const number of numbers) {
+        sum += number;
+    }
+    const avg = sum / numbers.length
+    return avg;
+}
+
+console.log(" The average of all numbers in the array is: ", avgOfNumbers(numbers))
