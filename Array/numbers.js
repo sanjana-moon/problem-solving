@@ -51,3 +51,16 @@ for (let i = 0; i<numbers.length; i++){
     }
 }
 console.log("The sorted array in descending order is : ", numbers)
+
+
+// Problem 05: Find the Sum of All Numbers
+
+function sumOfNumbers(numbers){
+    let sum = 0;
+    for (const number of numbers){
+        sum += number;
+    }
+    return sum;
+}
+
+console.log(" The sum of all numbers in the array is: ", sumOfNumbers(numbers))
