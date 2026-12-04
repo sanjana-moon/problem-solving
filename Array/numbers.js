@@ -26,6 +26,7 @@ console.log("The minimum number is : ", min)
 
 
 // Problem 03: Sort Numbers in Ascending Order
+
 for (let i = 0; i<numbers.length; i++){
     for (let j = i+1; j<numbers.length; j++){
         if (numbers[i]>numbers[j]){
@@ -37,3 +38,16 @@ for (let i = 0; i<numbers.length; i++){
 }
 console.log("The sorted array in ascending order is : ", numbers)
 
+
+// Problem 04: Sort Numbers in Descending Order
+
+for (let i = 0; i<numbers.length; i++){
+    for (let j = i+1; j<numbers.length; j++){
+        if (numbers[i]<numbers[j]){
+            let temp = numbers[i];
+            numbers[i] = numbers[j];
+            numbers[j] = temp;
+        }
+    }
+}
+console.log("The sorted array in descending order is : ", numbers)
