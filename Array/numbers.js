@@ -1,5 +1,7 @@
-// Find the Maximum Number
 const numbers = [12, 45, 7, 89, 23, 56];
+
+
+// Problem 01: Find the Maximum Number
 
 let max = numbers[0];
 
@@ -8,10 +10,10 @@ for(let i = 0; i<numbers.length; i++){
         max = numbers[i];
     }
 }
-
 console.log("The maximum number is : ", max)
 
-// Find the Minimum Number
+
+// Problem 02: Find the Minimum Number
 
 let min = numbers[0];
 
@@ -21,3 +23,17 @@ for(let i = 0; i<numbers.length; i++){
     }
 }
 console.log("The minimum number is : ", min)
+
+
+// Problem 03: Sort Numbers in Ascending Order
+for (let i = 0; i<numbers.length; i++){
+    for (let j = i+1; j<numbers.length; j++){
+        if (numbers[i]>numbers[j]){
+            let temp = numbers[i];
+            numbers[i] = numbers[j];
+            numbers[j] = temp;
+        }
+    }
+}
+console.log("The sorted array in ascending order is : ", numbers)
+
