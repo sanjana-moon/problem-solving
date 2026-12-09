@@ -65,6 +65,7 @@ function sumOfNumbers(numbers) {
 
 console.log(" The sum of all numbers in the array is: ", sumOfNumbers(numbers))
 
+
 // Problem 06: Calculate the Average
 
 function avgOfNumbers(numbers) {
@@ -80,3 +81,20 @@ function avgOfNumbers(numbers) {
 }
 
 console.log(" The average of all numbers in the array is: ", avgOfNumbers(numbers))
+
+
+
+// Problem 07: Count Even and Odd Numbers
+
+let evenCount = 0;
+let oddCount = 0;
+
+for (const number of numbers) {
+    if(number % 2 === 0) {
+        evenCount++;
+    } else {
+        oddCount++;
+    }
+}
+console.log("Total even numbers are: ", evenCount)
+console.log("Total odd numbers are: ", oddCount)
