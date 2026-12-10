@@ -98,3 +98,24 @@ for (const number of numbers) {
 }
 console.log("Total even numbers are: ", evenCount)
 console.log("Total odd numbers are: ", oddCount)
+
+
+// Problem 08: Find the Second-Largest Number
+
+ function findSecondLargest(arr) {
+  let largest = -Infinity;
+  let secondLargest = -Infinity;
+
+  for (let i = 0; i < arr.length; i++) {
+    let current = arr[i];
+
+    if (current > largest) {
+      secondLargest = largest;
+      largest = current;
+    } else if (current > secondLargest && current !== largest) {
+      secondLargest = current;
+    }
+  }
+  return secondLargest === -Infinity ? null : secondLargest;
+}
+console.log(findSecondLargest(numbers));
