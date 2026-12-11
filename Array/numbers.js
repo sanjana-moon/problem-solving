@@ -1,4 +1,6 @@
 const numbers = [12, 45, 7, 89, 23, 56, 12, 45, 7, 89, 23, 56];
+const array1 = [1, 2, 3, 4, 5, 6];
+const array2 = [5, 6, 7, 8, 9, 10];
 
 
 // Problem 01: Find the Maximum Number
@@ -235,7 +237,18 @@ function mergeArrays(arr1, arr2) {
 
     return merged;
 }
-
-const array1 = [1, 2, 3, 4, 5];
-const array2 = [6, 7, 8, 9, 10];
 console.log(mergeArrays(array1, array2));
+
+
+
+// Problem 15: Find Common Elements Between Two Arrays
+
+const common = [];
+
+for (let i = 0; i < array1.length; i++) {
+    if (array2.includes(array1[i]) && !common.includes(array1[i])) {
+        common.push(array1[i]);
+    }
+}
+
+console.log(common);
