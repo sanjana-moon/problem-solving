@@ -254,3 +254,31 @@ function capitalizeWords(sentence) {
 }
 
 capitalizeWords("javascript is fun to learn");
+
+
+
+
+// Problem 11: Check Whether a String Contains Only Digits
+
+function isOnlyDigits(str) {
+  if (str.length === 0) {
+    console.log(false);
+    return false;
+  }
+
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+
+    if (ch < '0' || ch > '9') {
+      console.log(false);
+      return false;
+    }
+  }
+
+  console.log(true);
+  return true;
+}
+
+isOnlyDigits("12345");
+isOnlyDigits("123a5");
+isOnlyDigits("12 34");
