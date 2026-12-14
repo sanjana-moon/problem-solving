@@ -230,3 +230,27 @@ function countWords(sentence) {
 }
 
 countWords("  JavaScript is fun to learn  ");
+
+
+
+
+// Problem 10: Capitalize the First Letter of Every Word
+
+function capitalizeWords(sentence) {
+  let result = "";
+
+  for (let i = 0; i < sentence.length; i++) {
+    const ch = sentence[i];
+
+    if (i === 0 || sentence[i - 1] === " ") {
+      result += ch.toUpperCase();
+    } else {
+      result += ch.toLowerCase();
+    }
+  }
+
+  console.log(result);
+  return result;
+}
+
+capitalizeWords("javascript is fun to learn");
