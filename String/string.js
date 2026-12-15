@@ -205,3 +205,28 @@ function findLongestWord(sentence) {
 }
 
 findLongestWord("JavaScript is a powerful programming language");
+
+
+
+// Problem 09: Count the Number of Words in a Sentence
+
+function countWords(sentence) {
+  let wordCount = 0;
+  let inWord = false;
+
+  for (let i = 0; i < sentence.length; i++) {
+    const ch = sentence[i];
+
+    if (ch !== " " && !inWord) {
+      wordCount++;
+      inWord = true;
+    } else if (ch === " ") {
+      inWord = false;
+    }
+  }
+
+  console.log(`Word count: ${wordCount}`);
+  return wordCount;
+}
+
+countWords("  JavaScript is fun to learn  ");
