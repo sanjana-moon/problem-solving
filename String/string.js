@@ -174,3 +174,34 @@ function areAnagrams(str1, str2) {
 
 areAnagrams("listen", "silent");
 areAnagrams("hello", "world");
+
+
+
+// Problem 08: Find the Longest Word in a Sentence
+
+function findLongestWord(sentence) {
+  let currentWord = "";
+  let longestWord = "";
+
+  for (let i = 0; i < sentence.length; i++) {
+    const ch = sentence[i];
+
+    if (ch !== " ") {
+      currentWord += ch;
+    } else {
+      if (currentWord.length > longestWord.length) {
+        longestWord = currentWord;
+      }
+      currentWord = "";
+    }
+  }
+
+  if (currentWord.length > longestWord.length) {
+    longestWord = currentWord;
+  }
+
+  console.log(`Longest word: "${longestWord}" (${longestWord.length} characters)`);
+  return longestWord;
+}
+
+findLongestWord("JavaScript is a powerful programming language");
