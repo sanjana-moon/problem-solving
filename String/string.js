@@ -136,3 +136,41 @@ function removeDuplicateChars(str) {
 }
 
 removeDuplicateChars("programming");
+
+
+
+// Problem 07: Check Whether Two Strings Are Anagrams
+
+function areAnagrams(str1, str2) {
+  const s1 = str1.toLowerCase();
+  const s2 = str2.toLowerCase();
+
+  if (s1.length !== s2.length) {
+    console.log(false);
+    return false;
+  }
+
+  const frequency = {};
+
+  for (let i = 0; i < s1.length; i++) {
+    const ch = s1[i];
+    frequency[ch] = (frequency[ch] || 0) + 1;
+  }
+
+  for (let i = 0; i < s2.length; i++) {
+    const ch = s2[i];
+
+    if (!frequency[ch]) {
+      console.log(false);
+      return false;
+    }
+
+    frequency[ch]--;
+  }
+
+  console.log(true);
+  return true;
+}
+
+areAnagrams("listen", "silent");
+areAnagrams("hello", "world");
