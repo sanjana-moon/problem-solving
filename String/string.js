@@ -117,3 +117,22 @@ function firstNonRepeatingChar(str) {
 }
 
 firstNonRepeatingChar("swiss");
+
+
+
+// Problem 06: Remove Duplicate Characters
+
+function removeDuplicateChars(str) {
+  let result = "";
+
+  for (let i = 0; i < str.length; i++) {
+    if (result.indexOf(str[i]) === -1) {
+      result += str[i];
+    }
+  }
+
+  console.log(result);
+  return result;
+}
+
+removeDuplicateChars("programming");
