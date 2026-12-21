@@ -65,3 +65,29 @@ function countVowelsAndConsonants(str) {
 }
 
 countVowelsAndConsonants("Hello World!");
+
+
+// Problem 04: Count the Frequency of Each Character
+
+function countCharacterFrequency(str) {
+  const frequency = {};
+
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+
+    if (ch === ' ') {
+      continue;
+    }
+
+    if (frequency[ch]) {
+      frequency[ch]++;
+    } else {
+      frequency[ch] = 1;
+    }
+  }
+
+  console.log(frequency);
+  return frequency;
+}
+
+countCharacterFrequency("hello world");
