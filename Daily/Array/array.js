@@ -960,3 +960,33 @@ function rowWithLargestSum(matrix) {
 }
 
 console.log(rowWithLargestSum([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));
+
+
+// Problem 45: Find the Longest Increasing Contiguous Run
+
+function longestIncreasingRun(arr) {
+  if (arr.length === 0) {
+    return [];
+  }
+
+  let bestStart = 0;
+  let bestLength = 1;
+  let currentStart = 0;
+
+  for (let i = 1; i <= arr.length; i++) {
+    if (i < arr.length && arr[i] > arr[i - 1]) {
+      continue;
+    }
+
+    const currentLength = i - currentStart;
+    if (currentLength > bestLength) {
+      bestStart = currentStart;
+      bestLength = currentLength;
+    }
+    currentStart = i;
+  }
+
+  return arr.slice(bestStart, bestStart + bestLength);
+}
+
+console.log(longestIncreasingRun([3, 4, 5, 2, 8, 9, 10, 1]));
