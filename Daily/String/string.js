@@ -913,3 +913,29 @@ function findWordsStartingWith(sentence, letter) {
 }
 
 console.log(findWordsStartingWith("Bright birds build nests", "b"));
+
+
+// Problem 44: Reverse the Vowels in a String
+
+function reverseVowels(text) {
+  const characters = text.split("");
+  const vowels = new Set("aeiouAEIOU");
+  let left = 0;
+  let right = characters.length - 1;
+
+  while (left < right) {
+    if (!vowels.has(characters[left])) {
+      left++;
+    } else if (!vowels.has(characters[right])) {
+      right--;
+    } else {
+      [characters[left], characters[right]] = [characters[right], characters[left]];
+      left++;
+      right--;
+    }
+  }
+
+  return characters.join("");
+}
+
+console.log(reverseVowels("hello"));
