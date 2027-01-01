@@ -990,3 +990,24 @@ function longestIncreasingRun(arr) {
 }
 
 console.log(longestIncreasingRun([3, 4, 5, 2, 8, 9, 10, 1]));
+
+
+// Problem 46: Find the Second Largest Distinct Number
+
+function secondLargestDistinct(arr) {
+  let largest = null;
+  let secondLargest = null;
+
+  for (const value of arr) {
+    if (largest === null || value > largest) {
+      secondLargest = largest;
+      largest = value;
+    } else if (value !== largest && (secondLargest === null || value > secondLargest)) {
+      secondLargest = value;
+    }
+  }
+
+  return secondLargest;
+}
+
+console.log(secondLargestDistinct([12, 35, 1, 10, 34, 1]));
